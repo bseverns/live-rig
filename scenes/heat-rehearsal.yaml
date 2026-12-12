@@ -1,0 +1,244 @@
+rig_name: live-rig
+profile_name: heat-practice
+version: 1.0.0
+notes: H.E.A.T. rehearsal scene authority. Song entries are placeholder visual treatments; no tempo, structure, or artist intent is asserted. MSVP receives these as momentary scene overrides, while persistent song/preset selection remains a separate operator decision.
+scenes:
+  -
+    id: scene.intro
+    label: Intro
+    ramp_ms: 640
+    hard_override: false
+    notes: Shared establishing scene.
+    params:
+      look: clean_intro
+      intensity: 0.30
+      camera: clean
+      macro_bias: 0.20
+    analysis:
+      influence: 0.25
+      weights:
+        low_band: 0.10
+        mid_band: 0.20
+        upper_mid_band: 0.15
+        high_band: 0.05
+    triggers:
+      -
+        type: midi_note
+        channel: 10
+        note: 60
+      -
+        type: osc
+        address: /video/scene/intro
+  -
+    id: scene.crash
+    label: Crash
+    ramp_ms: 280
+    hard_override: false
+    notes: Shared high-intensity scene.
+    params:
+      look: crash
+      intensity: 0.85
+      camera: processed
+      macro_bias: 0.75
+    analysis:
+      influence: 0.40
+      weights:
+        low_band: 0.35
+        mid_band: 0.45
+        upper_mid_band: 0.55
+        high_band: 0.30
+    triggers:
+      -
+        type: midi_note
+        channel: 10
+        note: 61
+      -
+        type: osc
+        address: /video/scene/crash
+  -
+    id: scene.soft
+    label: Soft
+    ramp_ms: 500
+    hard_override: false
+    notes: Shared low-intensity fallback.
+    params:
+      look: soft
+      intensity: 0.45
+      camera: clean
+      macro_bias: 0.35
+    analysis:
+      influence: 0.35
+      weights:
+        low_band: 0.15
+        mid_band: 0.25
+        upper_mid_band: 0.20
+        high_band: 0.10
+    triggers:
+      -
+        type: midi_note
+        channel: 10
+        note: 62
+      -
+        type: osc
+        address: /video/scene/soft
+  -
+    id: scene.clean_camera
+    label: Clean Camera
+    ramp_ms: 300
+    hard_override: false
+    notes: Documentary-safe view.
+    params:
+      look: clean_camera
+      intensity: 0.10
+      camera: clean
+      macro_bias: 0.05
+    analysis:
+      influence: 0.15
+      weights:
+        low_band: 0.05
+        mid_band: 0.05
+        upper_mid_band: 0.05
+        high_band: 0.05
+    triggers:
+      -
+        type: midi_note
+        channel: 10
+        note: 64
+      -
+        type: osc
+        address: /video/scene/clean_camera
+  -
+    id: state.blackout
+    label: Blackout
+    ramp_ms: 0
+    hard_override: true
+    notes: Immediate, latched visual kill. Independent of ordinary scene modulation.
+    params:
+      look: blackout
+      visibility: 0
+      camera: none
+      macro_bias: 0
+    analysis:
+      influence: 0
+      weights:
+        low_band: 0
+        mid_band: 0
+        upper_mid_band: 0
+        high_band: 0
+    triggers:
+      -
+        type: midi_note
+        channel: 10
+        note: 63
+      -
+        type: osc
+        address: /rig/state/blackout
+  -
+    id: state.manual_override
+    label: Manual Override
+    ramp_ms: 0
+    hard_override: true
+    notes: Human authority takes priority over reactive modulation.
+    params:
+      look: manual_override
+      authority: human
+      camera: direct
+    analysis:
+      influence: 0
+      weights:
+        low_band: 0
+        mid_band: 0
+        upper_mid_band: 0
+        high_band: 0
+    triggers:
+      -
+        type: midi_cc
+        channel: 10
+        cc: 64
+      -
+        type: osc
+        address: /rig/state/manual_override
+  -
+    id: scene.payday
+    label: Payday (placeholder visual)
+    ramp_ms: 600
+    hard_override: false
+    notes: Placeholder visual treatment only. Tempo, structure, and artistic intent are deliberately not asserted. Ben and the band should define the treatment.
+    params:
+      look: heat_payday_placeholder
+      intensity: 0.55
+      camera: processed
+      macro_bias: 0.45
+      clip: payday_placeholder
+      artist_treatment: TBD
+    analysis:
+      influence: 0.30
+      weights:
+        low_band: 0.25
+        mid_band: 0.30
+        upper_mid_band: 0.25
+        high_band: 0.20
+    triggers:
+      -
+        type: midi_note
+        channel: 10
+        note: 65
+      -
+        type: osc
+        address: /video/scene/payday
+  -
+    id: scene.whips_chains_whistles_yoyos
+    label: Whips Chains Whistles and Yoyos (placeholder visual)
+    ramp_ms: 700
+    hard_override: false
+    notes: Placeholder visual treatment only. No verified tempo or song structure is claimed.
+    params:
+      look: heat_whips_placeholder
+      intensity: 0.75
+      camera: processed
+      macro_bias: 0.65
+      clip: whips_chains_whistles_yoyos_placeholder
+      artist_treatment: TBD
+    analysis:
+      influence: 0.45
+      weights:
+        low_band: 0.40
+        mid_band: 0.50
+        upper_mid_band: 0.60
+        high_band: 0.35
+    triggers:
+      -
+        type: midi_note
+        channel: 10
+        note: 66
+      -
+        type: osc
+        address: /video/scene/whips_chains_whistles_yoyos
+  -
+    id: scene.yahoo_boys
+    label: Yahoo Boys (placeholder visual)
+    ramp_ms: 550
+    hard_override: false
+    notes: Placeholder visual treatment only. Ben and the band should define the artistic treatment.
+    params:
+      look: heat_yahoo_placeholder
+      intensity: 0.65
+      camera: processed
+      macro_bias: 0.55
+      clip: yahoo_boys_placeholder
+      artist_treatment: TBD
+    analysis:
+      influence: 0.35
+      weights:
+        low_band: 0.20
+        mid_band: 0.35
+        upper_mid_band: 0.30
+        high_band: 0.25
+    triggers:
+      -
+        type: midi_note
+        channel: 10
+        note: 67
+      -
+        type: osc
+        address: /video/scene/yahoo_boys

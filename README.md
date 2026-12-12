@@ -101,6 +101,18 @@ Three lanes, one rig:
 
 This repo describes how those three lanes weave together for different shows and projects.
 
+### H.E.A.T. rehearsal slice (Phase 1)
+
+`profiles/heat-practice.yaml` and `scenes/heat-rehearsal.yaml` define a
+rehearsal profile and nine scene entries for Payday, Whips Chains Whistles and
+Yoyos, and Yahoo Boys, using the existing authority/contract conventions.
+`live-rig-control` has a matching `heat` operator profile (32 pads) and `MSVP`
+has a manifest-driven media bank with eight generated placeholder clips.
+Physical runtime, Syphon forwarding, and controller behavior still need the
+display-capable smoke test; see
+[`docs/HEAT-Phase1-Dossier.md`](docs/HEAT-Phase1-Dossier.md) for the checklist,
+unresolved risks, and next work.
+
 ---
 
 ## File map (what lives where)
@@ -167,6 +179,10 @@ These are the files currently in the repo and their jobs:
 
 - `docs/PREFLIGHT.md`
   Show-night preflight guide with 5-minute and 20-minute checklists.
+
+- `docs/HEAT-Phase1-Dossier.md`
+  H.E.A.T. Phase 1 change report, verification matrix, manual rehearsal
+  checklist, unresolved runtime risks, and recommended next work.
 
 - `vendor/greyBox/`
   Vendored snapshot of the current `greyBox` / `Growser` sketch family so the source is available from this repo alone.

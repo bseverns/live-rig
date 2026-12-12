@@ -65,6 +65,30 @@
       }
     },
     {
+      "id": "vid_scene_payday",
+      "label": "Payday",
+      "interaction": "momentary",
+      "toggle": false,
+      "midi": { "type": "note", "channel": 10, "note": 65, "onValue": 127, "offValue": 0 },
+      "osc": { "address": "/video/scene/payday", "onArgs": [1], "offArgs": [0] }
+    },
+    {
+      "id": "vid_scene_whips_chains_whistles_yoyos",
+      "label": "Whips Chains Whistles and Yoyos",
+      "interaction": "momentary",
+      "toggle": false,
+      "midi": { "type": "note", "channel": 10, "note": 66, "onValue": 127, "offValue": 0 },
+      "osc": { "address": "/video/scene/whips_chains_whistles_yoyos", "onArgs": [1], "offArgs": [0] }
+    },
+    {
+      "id": "vid_scene_yahoo_boys",
+      "label": "Yahoo Boys",
+      "interaction": "momentary",
+      "toggle": false,
+      "midi": { "type": "note", "channel": 10, "note": 67, "onValue": 127, "offValue": 0 },
+      "osc": { "address": "/video/scene/yahoo_boys", "onArgs": [1], "offArgs": [0] }
+    },
+    {
       "id": "vid_scene_clean_camera",
       "label": "Clean Camera",
       "interaction": "toggle",

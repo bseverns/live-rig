@@ -122,6 +122,21 @@
         "id": "scene.clean_camera",
         "label": "Clean Camera",
         "description": "Minimal-processing visual state that preserves documentary clarity."
+      },
+      {
+        "id": "scene.payday",
+        "label": "Payday (placeholder visual)",
+        "description": "H.E.A.T. rehearsal placeholder scene; tempo, structure, and artist treatment are intentionally TBD."
+      },
+      {
+        "id": "scene.whips_chains_whistles_yoyos",
+        "label": "Whips Chains Whistles and Yoyos (placeholder visual)",
+        "description": "H.E.A.T. rehearsal placeholder scene; no verified song structure is asserted."
+      },
+      {
+        "id": "scene.yahoo_boys",
+        "label": "Yahoo Boys (placeholder visual)",
+        "description": "H.E.A.T. rehearsal placeholder scene; artist treatment TBD."
       }
     ],
     "states": [
@@ -395,6 +410,24 @@
       "mappingRef": "vid_scene_soft",
       "transport": ["midi", "osc"],
       "notes": "Primary soft scene binding."
+    },
+    {
+      "semanticId": "scene.payday",
+      "mappingRef": "vid_scene_payday",
+      "transport": ["osc", "midi"],
+      "notes": "Momentary OSC scene override; MIDI is an alternative fallback, not a second simultaneous route."
+    },
+    {
+      "semanticId": "scene.whips_chains_whistles_yoyos",
+      "mappingRef": "vid_scene_whips_chains_whistles_yoyos",
+      "transport": ["osc", "midi"],
+      "notes": "Momentary OSC scene override; MIDI is an alternative fallback, not a second simultaneous route."
+    },
+    {
+      "semanticId": "scene.yahoo_boys",
+      "mappingRef": "vid_scene_yahoo_boys",
+      "transport": ["osc", "midi"],
+      "notes": "Momentary OSC scene override; MIDI is an alternative fallback, not a second simultaneous route."
     },
     {
       "semanticId": "scene.clean_camera",

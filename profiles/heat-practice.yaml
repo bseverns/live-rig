@@ -1,0 +1,92 @@
+profile_id: profile.heat_practice
+label: H.E.A.T. Practice Rig
+version: 1.0.0
+notes: Rehearsal-ready H.E.A.T. vertical slice. MSVP is the primary visual endpoint and remains a clock follower; audio stays independent of visual process availability.
+scene_file: scenes/heat-rehearsal.yaml
+validate_scene_file: true
+required_devices:
+  -
+    id: controller.edirol_pcm_30
+    label: Edirol PCM-30 or equivalent
+    role: controller
+  -
+    id: device.bridge_host
+    label: Bridge host
+    role: routing and semantic dispatch
+  -
+    id: device.msvp
+    label: MSVP primary visual endpoint
+    role: visual_endpoint
+  -
+    id: audio.output.pa
+    label: Audio output path
+    role: audio_output
+optional_devices:
+  -
+    id: analysis.frzone
+    label: frZone
+    role: analysis
+  -
+    id: controller.maschine_mk1
+    label: Maschine MK1
+    role: semantic_deck
+  -
+    id: device.nw_wrld
+    label: nw_wrld secondary visual endpoint
+    role: visual_endpoint
+controllers:
+  -
+    id: controller.edirol_pcm_30
+    label: Edirol PCM-30 or equivalent
+    role: primary macro controller
+    notes: Human macro lane, H.E.A.T. clip lane, memory lane, and scene triggers.
+  -
+    id: controller.maschine_mk1
+    label: Maschine MK1
+    role: semantic deck
+    notes: Optional scene/state deck when the room supports it.
+visual_endpoints:
+  -
+    id: device.msvp
+    label: MSVP primary visual endpoint
+    role: primary visual endpoint
+    notes: Media bank, bounded effects, clean Syphon output, HUD separate.
+  -
+    id: device.nw_wrld
+    label: nw_wrld secondary visual endpoint
+    role: secondary visual endpoint
+    notes: Peer endpoint fallback when MSVP is unavailable.
+audio_patch_reference:
+  id: patch.audio.heat_main_to_pa
+  label: H.E.A.T. main bus to PA
+  source: mixer main bus
+  destination: PA or interface
+  notes: Audio must remain playable with MSVP, frZone, or the controller unavailable.
+clock_doctrine:
+  boss: One active clock boss only (REAPER or DrumKid; never MSVP)
+  followers:
+    - controller.edirol_pcm_30
+    - controller.maschine_mk1
+    - device.msvp
+    - device.nw_wrld
+  invariants:
+    - Endpoints follow clock; they never originate global transport.
+    - MSVP and nw_wrld are followers and do not generate clock.
+    - Manual overrides remain available without analysis.
+  notes: Singular external clock ownership is unchanged. Loss of clock must not promote an endpoint into clock authority.
+safety_states:
+  - state.blackout
+  - scene.clean_camera
+doctor:
+  checks:
+    - npm run validate:profiles -- profiles/heat-practice.yaml
+    - npm run validate:scenes -- scenes/heat-rehearsal.yaml
+    - npm run validate:rig-contract
+    - python3 MSVP/tools/validate_media_bank.py MSVP/MidiVideoSyphonBeats/data/heat/media_bank.json
+  readiness:
+    - H.E.A.T. profile and scene file validate.
+    - Blackout and clean camera are reachable.
+    - MSVP media bank has eight generated placeholder clips and a documented rehearsal path.
+    - Audio remains independent of visual process availability.
+    - Physical runtime checklist is complete or every unverified assumption is listed.
+  notes: Rehearsal-only profile. Do not treat compile success as stage readiness.
