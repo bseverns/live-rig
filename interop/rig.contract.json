@@ -161,7 +161,15 @@
         "id": "event.glitch_hit",
         "label": "Glitch Hit",
         "description": "Short-lived event that spikes a glitch treatment without changing the long-form scene."
-      }
+      },
+      { "id": "event.select_clip_01", "label": "Select Clip 01", "description": "Select H.E.A.T. clip_01 persistently; an empty selector leaves the current clip unchanged." },
+      { "id": "event.select_clip_02", "label": "Select Clip 02", "description": "Select H.E.A.T. clip_02 persistently; an empty selector leaves the current clip unchanged." },
+      { "id": "event.select_clip_03", "label": "Select Clip 03", "description": "Select H.E.A.T. clip_03 persistently; an empty selector leaves the current clip unchanged." },
+      { "id": "event.select_clip_04", "label": "Select Clip 04", "description": "Select H.E.A.T. clip_04 persistently; an empty selector leaves the current clip unchanged." },
+      { "id": "event.select_clip_05", "label": "Select Clip 05", "description": "Select H.E.A.T. clip_05 persistently; an empty selector leaves the current clip unchanged." },
+      { "id": "event.select_clip_06", "label": "Select Clip 06", "description": "Select H.E.A.T. clip_06 persistently; an empty selector leaves the current clip unchanged." },
+      { "id": "event.select_clip_07", "label": "Select Clip 07", "description": "Select H.E.A.T. clip_07 persistently; an empty selector leaves the current clip unchanged." },
+      { "id": "event.select_clip_08", "label": "Select Clip 08", "description": "Select H.E.A.T. clip_08 persistently; an empty selector leaves the current clip unchanged." }
     ],
     "macros": [
       {
@@ -429,6 +437,14 @@
       "transport": ["osc", "midi"],
       "notes": "Momentary OSC scene override; MIDI is an alternative fallback, not a second simultaneous route."
     },
+    { "semanticId": "event.select_clip_01", "mappingRef": "heat_clip_01", "transport": ["osc", "midi"], "notes": "Persistent selection; OSC primary, MIDI fallback only. Empty OSC off leaves selection unchanged." },
+    { "semanticId": "event.select_clip_02", "mappingRef": "heat_clip_02", "transport": ["osc", "midi"], "notes": "Persistent selection; OSC primary, MIDI fallback only. Empty OSC off leaves selection unchanged." },
+    { "semanticId": "event.select_clip_03", "mappingRef": "heat_clip_03", "transport": ["osc", "midi"], "notes": "Persistent selection; OSC primary, MIDI fallback only. Empty OSC off leaves selection unchanged." },
+    { "semanticId": "event.select_clip_04", "mappingRef": "heat_clip_04", "transport": ["osc", "midi"], "notes": "Persistent selection; OSC primary, MIDI fallback only. Empty OSC off leaves selection unchanged." },
+    { "semanticId": "event.select_clip_05", "mappingRef": "heat_clip_05", "transport": ["osc", "midi"], "notes": "Persistent selection; OSC primary, MIDI fallback only. Empty OSC off leaves selection unchanged." },
+    { "semanticId": "event.select_clip_06", "mappingRef": "heat_clip_06", "transport": ["osc", "midi"], "notes": "Persistent selection; OSC primary, MIDI fallback only. Empty OSC off leaves selection unchanged." },
+    { "semanticId": "event.select_clip_07", "mappingRef": "heat_clip_07", "transport": ["osc", "midi"], "notes": "Persistent selection; OSC primary, MIDI fallback only. Empty OSC off leaves selection unchanged." },
+    { "semanticId": "event.select_clip_08", "mappingRef": "heat_clip_08", "transport": ["osc", "midi"], "notes": "Persistent selection; OSC primary, MIDI fallback only. Empty OSC off leaves selection unchanged." },
     {
       "semanticId": "scene.clean_camera",
       "mappingRef": "vid_scene_clean_camera",

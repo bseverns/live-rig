@@ -45,6 +45,7 @@ const validate = ajv.compile(schema);
 let ok = Boolean(validate(profile));
 if (!ok) {
   printErrors("Schema validation failed:", validate.errors || []);
+  process.exit(1);
 }
 
 const logicalErrors = validateExport(profile);
@@ -175,6 +176,8 @@ function fingerprintFrom(profileData) {
     scenes: profileData.scenes,
     states: profileData.states,
     macros: profileData.macros,
+    bindingRefs: profileData.bindingRefs,
+    mappings: profileData.mappings,
     controller_bindings: profileData.controller_bindings,
     safety_states: profileData.safety_states,
     required_devices: profileData.required_devices,

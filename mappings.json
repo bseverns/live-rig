@@ -1,6 +1,7 @@
 {
   "contractVersion": "1.0.0",
   "groups": {
+    "heat.clip": { "label": "H.E.A.T. Clips (Ch10)", "exclusive": true },
     "video.scene": { "label": "Video Scenes (Ch10)", "exclusive": true },
     "nw_wrld.feed": { "label": "nw_wrld Feed", "exclusive": true },
     "nw_wrld.scene": { "label": "nw_wrld Scenes", "exclusive": true },
@@ -87,6 +88,54 @@
       "toggle": false,
       "midi": { "type": "note", "channel": 10, "note": 67, "onValue": 127, "offValue": 0 },
       "osc": { "address": "/video/scene/yahoo_boys", "onArgs": [1], "offArgs": [0] }
+    },
+    {
+      "id": "heat_clip_01", "label": "Clip 01", "interaction": "toggle", "toggle": true, "group": "heat.clip",
+      "description": "Persistent clip selection; off leaves the current selection unchanged. OSC is primary; MIDI is fallback only.",
+      "midi": { "type": "note", "channel": 10, "note": 72, "onValue": 127, "offValue": 0 },
+      "osc": { "address": "/msvp/clip/select", "onArgs": ["clip_01"], "offArgs": [""] }
+    },
+    {
+      "id": "heat_clip_02", "label": "Clip 02", "interaction": "toggle", "toggle": true, "group": "heat.clip",
+      "description": "Persistent clip selection; off leaves the current selection unchanged. OSC is primary; MIDI is fallback only.",
+      "midi": { "type": "note", "channel": 10, "note": 73, "onValue": 127, "offValue": 0 },
+      "osc": { "address": "/msvp/clip/select", "onArgs": ["clip_02"], "offArgs": [""] }
+    },
+    {
+      "id": "heat_clip_03", "label": "Clip 03", "interaction": "toggle", "toggle": true, "group": "heat.clip",
+      "description": "Persistent clip selection; off leaves the current selection unchanged. OSC is primary; MIDI is fallback only.",
+      "midi": { "type": "note", "channel": 10, "note": 74, "onValue": 127, "offValue": 0 },
+      "osc": { "address": "/msvp/clip/select", "onArgs": ["clip_03"], "offArgs": [""] }
+    },
+    {
+      "id": "heat_clip_04", "label": "Clip 04", "interaction": "toggle", "toggle": true, "group": "heat.clip",
+      "description": "Persistent clip selection; off leaves the current selection unchanged. OSC is primary; MIDI is fallback only.",
+      "midi": { "type": "note", "channel": 10, "note": 75, "onValue": 127, "offValue": 0 },
+      "osc": { "address": "/msvp/clip/select", "onArgs": ["clip_04"], "offArgs": [""] }
+    },
+    {
+      "id": "heat_clip_05", "label": "Clip 05", "interaction": "toggle", "toggle": true, "group": "heat.clip",
+      "description": "Persistent clip selection; off leaves the current selection unchanged. OSC is primary; MIDI is fallback only.",
+      "midi": { "type": "note", "channel": 10, "note": 76, "onValue": 127, "offValue": 0 },
+      "osc": { "address": "/msvp/clip/select", "onArgs": ["clip_05"], "offArgs": [""] }
+    },
+    {
+      "id": "heat_clip_06", "label": "Clip 06", "interaction": "toggle", "toggle": true, "group": "heat.clip",
+      "description": "Persistent clip selection; off leaves the current selection unchanged. OSC is primary; MIDI is fallback only.",
+      "midi": { "type": "note", "channel": 10, "note": 77, "onValue": 127, "offValue": 0 },
+      "osc": { "address": "/msvp/clip/select", "onArgs": ["clip_06"], "offArgs": [""] }
+    },
+    {
+      "id": "heat_clip_07", "label": "Clip 07", "interaction": "toggle", "toggle": true, "group": "heat.clip",
+      "description": "Persistent clip selection; off leaves the current selection unchanged. OSC is primary; MIDI is fallback only.",
+      "midi": { "type": "note", "channel": 10, "note": 78, "onValue": 127, "offValue": 0 },
+      "osc": { "address": "/msvp/clip/select", "onArgs": ["clip_07"], "offArgs": [""] }
+    },
+    {
+      "id": "heat_clip_08", "label": "Clip 08", "interaction": "toggle", "toggle": true, "group": "heat.clip",
+      "description": "Persistent clip selection; off leaves the current selection unchanged. OSC is primary; MIDI is fallback only.",
+      "midi": { "type": "note", "channel": 10, "note": 79, "onValue": 127, "offValue": 0 },
+      "osc": { "address": "/msvp/clip/select", "onArgs": ["clip_08"], "offArgs": [""] }
     },
     {
       "id": "vid_scene_clean_camera",

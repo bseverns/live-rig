@@ -1,9 +1,71 @@
 # H.E.A.T. Phase 1 — development dossier and rehearsal slice
 
-Status: **incomplete; physical runtime not executed.** The operator profile
-does not report observed endpoint state, and the generic sender can emit MIDI
-and OSC simultaneously. Do not treat it as rehearsal-ready until routing,
-feedback, and physical safety checks are verified.
+Status: **incomplete; not rehearsal-ready.** The three working trees contain
+active, unmerged development. Static source inspection shows a proposed local
+feedback path and H.E.A.T.-specific single-route handling; neither establishes
+physical readiness. The historical results below are not a current test run.
+Re-run the gates and record the physical checks on the rehearsal system.
+
+## Current engineering status (provisional)
+
+- **Authority:** [contract](../interop/rig.contract.json), [mappings](../mappings.json)
+  and [exporter](../tools/export-rig-profile.js) contain in-progress 1.1.0
+  bindingRef/mapping export work. The control-side
+  [authority validator](../../live-rig-control/tools/validate_heat_authority.py)
+  compares the eleven scene/clip controls against both web and iOS mappings;
+  this is validation, not runtime generation or bindingRef consumption.
+- **Operator and routing:** the current [web app](../../live-rig-control/src/app.js),
+  [mapping](../../live-rig-control/src/mappings.json), and
+  [routing tests](../../live-rig-control/server/heat-routing.test.js) describe
+  H.E.A.T. single-route handling (OSC primary, MIDI fallback). Other profiles
+  may still emit both. Effects use held OSC gestures; release can be lost on
+  disconnect, so inspect output and clear at MSVP. The H.E.A.T. profile now has
+  38 pads, including six effect gestures; see the
+  [profile tests](../../live-rig-control/server/heat-profile.test.js).
+- **iOS limitation:** H.E.A.T. scene, clip, blackout and effect controls are disabled in the iOS app pending transport-failure and destination-isolation fixes. Do not rely on its Safe Blackout for H.E.A.T.; use an independent, physically verified safety control. Full Swift package tests remain blocked by the local SwiftUIMacros issue.
+- **MIDI blackout:** channel 10 note 63 uses note-on to assert and note-off (including zero-velocity note-on) to release. A momentary controller that sends note-off on button release will therefore not latch blackout; verify the actual controller template before use.
+- **Feedback:** the in-progress [bridge](../../live-rig-control/server/osc-bridge.js)
+  forwards allowlisted MSVP state to authorized WebSocket clients, and the web
+  UI displays fields as unknown until received and stale after five seconds per
+  field. Change-only values may become stale even while MSVP runs; reconnect
+  starts unknown. Pad colors are local intent, not endpoint confirmation. UDP
+  loopback feedback is unauthenticated, not proof of origin. Preset is not
+  persistent song identity; override has no explicit feedback contract, and
+  Hold Frame is not represented by the effect-type field. See
+  [feedback guidance](../../live-rig-control/README.md#msvp--heat-feedback)
+  and [tests](../../live-rig-control/server/heat-feedback.test.js).
+- **Evidence limit:** the source and test files exist; current final test results,
+  GUI playback, real controller, DAW clock, Syphon and physical safety behavior
+  have not been established by this dossier update. Changes to MSVP media and
+  tests are also in progress. No physical performance verification is claimed.
+- **CI merge prerequisite:** the provisional control
+  [iOS SwiftPM workflow](../../live-rig-control/.github/workflows/ios-swiftpm.yml)
+  checks out `bseverns/live-rig` at `main` for its HEAT interop gate. Merge the
+  required live-rig 1.1.0 export changes to `main` before relying on that gate
+  in the control repository; a sibling working-tree pass does not prove CI will
+  pass. The separately recorded SwiftUIMacros build issue below also needs a
+  fresh check on the actual CI toolchain.
+
+### Local OSC setup (same host; verify before use)
+
+MSVP's [interop configuration](../../MSVP/MidiVideoSyphonBeats/data/live_rig_interop.json)
+and [defaults](../../MSVP/MidiVideoSyphonBeats/Config.pde) determine its actual
+ports: for the documented local profile, MSVP listens for commands on UDP
+port `9010` and sends state to `127.0.0.1:9000`. Start the control bridge
+from `live-rig-control/server`:
+
+```sh
+OSC_HOST=127.0.0.1 OSC_PORT=9010 OSC_FEEDBACK_PORT=9000 npm start
+```
+
+The browser WebSocket defaults to `ws://127.0.0.1:9001`. Use the
+[MSVP rig-tuned quickstart](../../MSVP/docs/rig-tuned-quickstart.md) to launch
+MSVP and the [control README](../../live-rig-control/README.md) to serve the
+operator page. Check actual selected profile and startup logs: other profiles
+can override ports. If UDP 9000 is occupied, change both MSVP's target and the
+bridge's `OSC_FEEDBACK_PORT`; do not confuse command and feedback ports.
+The feedback listener is loopback-only, so this recipe does not provide remote
+feedback. Verify OSC-primary and MIDI-fallback paths separately, not together.
 
 ## 1. Mission and scope
 
@@ -20,11 +82,15 @@ The slice covers:
 - clip selection, speed, direction, loop, freeze, retrigger, and reset;
 - reusable effects and four bounded visual-memory variables;
 - H.E.A.T. song scene placeholders and live-rig profile/scenes;
-- a 32-pad `heat` operator profile in `live-rig-control` mapping to the same
+- a `heat` operator profile in `live-rig-control` mapping to the same
   contract IDs and addresses;
 - validators, unit tests, generated placeholder media, and this dossier.
 
 ## 2. Phase A — evidence and baseline
+
+The following table is inherited historical evidence from an earlier pass,
+not verified against the current working trees or a final test report. Counts,
+results and head IDs are snapshots, not current assertions.
 
 | Check | Result |
 |---|---|
@@ -102,22 +168,27 @@ clock does not become a clock master.
   `state.manual_override`, `scene.payday`,
   `scene.whips_chains_whistles_yoyos`, `scene.yahoo_boys`.
 - `interop/rig.contract.json` and `mappings.json`: three H.E.A.T. semantic
-  scenes now have canonical momentary OSC bindings with MIDI alternatives.
-  The control profile and exported snapshots are not yet synchronized to them.
+  scenes have momentary bindings, and eight `event.select_clip_01` through
+  `event.select_clip_08` bindings select clips persistently. OSC is primary;
+  channel 10 MIDI is an alternative, never a simultaneous route. An empty OSC
+  clip selector leaves the current selection unchanged. The control profile's
+  eleven payloads are checked against these authority mappings by the new
+  validator. Runtime-profile export 1.1.0 carries canonical bindingRefs and
+  mappings; runtime control is not generated from or linked to these fields.
 - `live-rig/11_repo-roles-failover.md` etc. remain authoritative; no framework
   or authority change was introduced.
 
 ### live-rig-control
 
-- `src/mappings.json`: new `heat` profile (32 pads, grid 8×6, parameter board)
+- `src/mappings.json`: `heat` profile (38 pads, grid 8×6, parameter board)
   with cues (notes 65–67, 64, CC64, note 63), eight clip pads (notes 72–79,
   exclusive group `heat_clip`), freeze/retrigger/speed/direction/loop, analysis
   depth, memory reset, seven macro lanes, and four memory CC lanes.
 - OSC addresses use the canonical `/msvp/*`, `/rig/state/*`, `/video/scene/*`
   vocabulary; MIDI channels/CCs follow the scene/system convention.
-- `server/heat-profile.test.js` guards the profile shape, cue/clip IDs,
-  blackout/override/reset/analysis/speed wiring, and simulation payloads;
-  `server/package.json` runs it with the existing queue test.
+- `server/heat-profile.test.js` guards profile shape, cue/clip IDs and
+  simulation payloads; `server/package.json` also includes routing, operator,
+  feedback and pipeline tests. Their final results remain pending.
 - `server/simulate-mapping.js` was used to verify on/off and slider payloads
   (e.g. `/video/scene/payday [1]` / `[0]`, `/msvp/clip/select ["clip_01"]`,
   `/rig/state/blackout [1]`, `/msvp/analysis/depth`, `/msvp/memory/reset ["all"]`).
@@ -152,14 +223,14 @@ node simulate-mapping.js --id heat_clip_01 --state on
 node simulate-mapping.js --id heat_blackout --state on
 ```
 
-Last executed results: MSVP build exit 0; 9/9 unit tests; manifest `PASS
+Historical results from the earlier pass (not a current run): MSVP build exit 0; 9/9 unit tests; manifest `PASS
 (8 clips)`; profile OK; scenes OK 9 entries; contract OK with 7 repos; mappings
 valid; iOS mappings copy byte-identical; handbook regenerated with heat;
 `validate_msvp_live_rig_control.py` PASS; standalone Swift `MappingValidator`
 OK; server test 6/6 (including `heat-profile.test.js`); simulation produced the
 expected OSC/MIDI payloads above.
 
-CI-relevant gaps found during this pass: `src/mappings.json` and
+Historical CI observations, requiring recheck after the current edits: `src/mappings.json` and
 `ios/Sources/LiveRigControlApp/Resources/mappings.json` are byte-identical
 (cmp 0), and `docs/operator-handbook.md` was regenerated so the handbook drift
 gate passes. `swift test --filter MappingValidatorTests` still fails to build
@@ -205,22 +276,28 @@ Record actual results; do not mark a line pass from static validation alone.
   continues; blackout/clean fallback remains visible where applicable.
 - [ ] **Offline** — disconnect network; local manifest, clips, MIDI/OSC, and
   Syphon still work; no network calls.
-- [ ] **Operator page** — load the `heat` profile; 32 pads, 8 clips, active
-  states, exclusive clip group, blackout safety, no collisions; slider ranges
+- [ ] **Operator page** — load the `heat` profile; 38 pads, 8 clips, local intent
+  versus endpoint feedback, exclusive clip group, blackout safety, no collisions; slider ranges
   map to 0–127/0–1 as documented.
+- [ ] **Feedback and route loss** — confirm actual MSVP state arrives on the
+  local feedback port, unknown/stale behavior after disconnect and unchanged
+  fields, and separate OSC-primary and MIDI-fallback operation. Test a held
+  effect release and recovery from a dropped connection without relying on a
+  local highlight as proof.
 - [ ] **Contract** — validate canonical bindings and synchronize downstream
   snapshots and operator mappings before rehearsal.
 
 ## 5. Unresolved risks
 
 1. **GUI runtime unverified.** Clip playback, freeze/retrigger, loop regions,
-   effect mixing, memory accumulation, and Syphon forwarding are compile/contract
-   verified but not observed on a display. Negative `Movie.speed` reverse is
+   effect mixing, memory accumulation, and Syphon forwarding were not observed
+   on a display in the historical pass. Negative `Movie.speed` reverse is
    especially runtime-dependent (GStreamer/Processing backend). First non-preloaded
    clip selection may hitch while loading; bounded preload mitigates but does not
    guarantee zero hitch.
-2. **Canonical propagation gap.** The scene bindingRefs now exist, but the
-   control profile is not generated from them and snapshots remain unsynchronized.
+2. **Canonical propagation gap.** The control profile is not generated from
+   bindingRefs. The runtime export now carries mappings, but the control
+   consumer must be updated to validate and use them.
 3. **Performance unknown at 1280×720.** Effects and accumulation may be CPU/GPU
    heavy; render resolution is configurable but should be profiled on the
    rehearsal machine. Multiple preloaded clips and memory buffers add memory
@@ -232,34 +309,33 @@ Record actual results; do not mark a line pass from static validation alone.
    bridge/IAC setup. Controller hardware and channel assignments must be confirmed
    on the actual desks; the profile is not a substitute for a physical smoke
    test.
-6. **Transport and state.** The generic control sender emits both configured
-   transports; select one route for each cue. Local pad highlights are intent,
-   not endpoint feedback. MSVP emits preset and blackout plus change-only media
-   telemetry, but the control bridge does not receive it; scene override and
-   persistent song identity require an explicit producer feedback contract.
+6. **Transport and state.** H.E.A.T.-specific routing and bridge feedback are
+   in progress; unrelated profiles may emit both configured transports. Local
+   highlights are intent; received fields can go stale, and feedback is not
+   authenticated. Override and persistent song identity require an explicit
+   producer feedback contract. Verify disconnect and release behavior physically.
 7. **Media authenticity.** Placeholder clips are generated test imagery, not
    band footage or reference recordings. No tempos or song structures were
    inferred. Ben and band members should define artistic treatment; no reference
    recordings were found in the queried library.
-8. **Operator UI depth.** The generic web app renders the `heat` profile; a
-   dedicated mobile page and further active-state/UX work are not complete.
-   The iOS mappings copy is synced and the strict Swift validator passes, but
-   `swift test` cannot build the app target here (missing SwiftUIMacros plugin),
-   and `docs/03_control-reference.md` is stale.
+8. **Operator UI depth.** The web app has provisional H.E.A.T. feedback work;
+   dedicated mobile layout and physical active-state/UX validation remain open.
+   The historical SwiftUIMacros failure and iOS mapping synchronization need
+   rechecking against the current work; `docs/03_control-reference.md` is stale.
 
 ## 6. Recommended next work
 
 1. Run a display-capable smoke test on the rehearsal Mac: IAC/loopback, DAW
    clock, Syphon receiver, and a real controller; capture HUD and Syphon frames
    for each checklist line.
-2. Propagate the new bindingRefs to the H.E.A.T. snapshot and control profile;
-   enforce OSC-primary versus MIDI-fallback routing, then re-sync the iOS copy
-   and regenerate the handbook after mapping edits.
+2. Finish and verify the versioned export and cross-repository validator; merge
+   the authority prerequisite before the control CI gate. Decide whether runtime
+   bindingRef consumption is needed; verify single-route cues and clips, then
+   sync the iOS copy and handbook as needed.
 3. Update `docs/03_control-reference.md` (currently stale) and, if CI relies on
    `swift test`, fix the `Package.swift`/SwiftUIMacros plugin build issue.
-4. Add a dedicated `live-rig-control` operator page/mobile layout for the `heat`
-   profile with blackout latch state, clip selection state, memory meters, and
-   analysis-depth readout; test active-state transitions and exclusive groups.
+4. Verify the existing `heat` operator feedback and routing on real equipment;
+   assess mobile layout, analysis-depth readout, transitions and exclusive groups.
 5. Profile 1280×720 effects and memory at rehearsal frame rates; record drop
    counts and adjust render resolution/preload defaults.
 6. Add runtime integration tests or a harness that executes `loadMediaBank` and

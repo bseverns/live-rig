@@ -12,6 +12,7 @@ const defaults = {
   out: path.join(rootDir, "interop", "exports", "live-rig.default.json"),
   schema: path.join(rootDir, "schemas", "rig-profile.schema.json"),
   contract: path.join(rootDir, "interop", "rig.contract.json"),
+  mappings: path.join(rootDir, "mappings.json"),
   controllersDir: path.join(rootDir, "controllers")
 };
 
@@ -29,6 +30,7 @@ const resolvedControllerPaths = discoverControllerPaths(args.controllersDir || d
 const pretty = Boolean(args.pretty);
 
 const contract = readJson(resolvedContractPath, "contract");
+const mappings = readJson(defaults.mappings, "mappings");
 const profile = readStructuredFile(resolvedProfilePath, "profile file");
 const resolvedScenePath = resolveRepoRelativePath(profile.scene_file);
 if (!fs.existsSync(resolvedScenePath)) {
@@ -42,7 +44,8 @@ if (resolvedControllerPaths.length === 0) {
 }
 
 const validationResults = [
-  runValidator("contract", [path.join(rootDir, "tools", "validate-rig-contract.js"), resolvedContractPath], relativeFromRoot(resolvedContractPath)),
+  runValidator("contract", [path.join(rootDir, "tools", "validate-rig-contract.js"), resolvedContractPath, "--mappings", defaults.mappings], relativeFromRoot(resolvedContractPath)),
+  runValidator("mappings", [path.join(rootDir, "tools", "validate-mappings.js"), defaults.mappings], relativeFromRoot(defaults.mappings)),
   runValidator("profile", [path.join(rootDir, "tools", "validate-profiles.js"), resolvedProfilePath], relativeFromRoot(resolvedProfilePath)),
   runValidator("scene", [path.join(rootDir, "tools", "validate-scenes.js"), resolvedScenePath], relativeFromRoot(resolvedScenePath)),
   runValidator("controllers", [
@@ -63,6 +66,7 @@ const controllerBindings = loadControllerBindings(resolvedControllerPaths);
 
 const exportData = buildExport({
   contract,
+  mappings,
   profile,
   scene,
   controllerBindings,
@@ -98,7 +102,7 @@ function buildExport(input) {
   const clockDoctrine = cloneJson(input.profile.clock_doctrine || {});
 
   const exportData = {
-    export_version: "1.0.0",
+    export_version: "1.1.0",
     source: {
       profile_path: relativeFromRoot(input.sourcePaths.profile),
       scene_path: relativeFromRoot(input.sourcePaths.scene),
@@ -111,6 +115,8 @@ function buildExport(input) {
     scenes,
     states,
     macros,
+    bindingRefs: cloneJson(input.contract.bindingRefs),
+    mappings: cloneJson(input.mappings),
     controller_bindings: input.controllerBindings,
     safety_states: safetyStates,
     required_devices: requiredDevices,
@@ -144,6 +150,8 @@ function buildExport(input) {
       scenes: exportData.scenes,
       states: exportData.states,
       macros: exportData.macros,
+      bindingRefs: exportData.bindingRefs,
+      mappings: exportData.mappings,
       controller_bindings: exportData.controller_bindings,
       safety_states: exportData.safety_states,
       required_devices: exportData.required_devices,

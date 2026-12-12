@@ -19,7 +19,23 @@
     "clock_doctrine",
     "validation_summary"
   ],
+  "if": { "properties": { "export_version": { "const": "1.0.0" } } },
+  "else": { "required": ["bindingRefs", "mappings"] },
   "properties": {
+    "bindingRefs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["semanticId", "mappingRef", "transport"],
+        "properties": {
+          "semanticId": { "type": "string", "pattern": "^(scene|state|event|macro|analysis)\\.[a-z0-9_.]+$" },
+          "mappingRef": { "type": "string", "minLength": 1 },
+          "transport": { "type": "array", "minItems": 1, "items": { "type": "string", "enum": ["midi", "osc"] } },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "mappings": { "type": "object", "required": ["contractVersion", "groups", "mappings"], "properties": { "mappings": { "type": ["array", "object"] } } },
     "export_version": {
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"

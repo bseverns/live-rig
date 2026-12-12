@@ -1,5 +1,5 @@
 {
-  "export_version": "1.0.0",
+  "export_version": "1.1.0",
   "source": {
     "profile_path": "profiles/minimal.yaml",
     "scene_path": "scenes/minimal-scenes.yaml",
@@ -10,7 +10,7 @@
     ],
     "contract_path": "interop/rig.contract.json",
     "generated_by": "tools/export-rig-profile.js",
-    "build_fingerprint": "sha256:828406540ef1e94ee9dd6fc64b3043962f033d64c2e08ad765c38eb45150ae72"
+    "build_fingerprint": "sha256:7de95e631a65250be3613cb49b88af66546266b0a86c739e4689db3f7a5cfc84"
   },
   "profile": {
     "profile_id": "profile.minimal",
@@ -339,6 +339,1095 @@
       "description": "Crossfades between analysis influence and manual macro authority."
     }
   ],
+  "bindingRefs": [
+    {
+      "semanticId": "scene.intro",
+      "mappingRef": "vid_scene_intro",
+      "transport": [
+        "midi",
+        "osc"
+      ],
+      "notes": "Primary intro scene binding."
+    },
+    {
+      "semanticId": "scene.crash",
+      "mappingRef": "vid_scene_crash",
+      "transport": [
+        "midi",
+        "osc"
+      ],
+      "notes": "Primary crash scene binding."
+    },
+    {
+      "semanticId": "scene.soft",
+      "mappingRef": "vid_scene_soft",
+      "transport": [
+        "midi",
+        "osc"
+      ],
+      "notes": "Primary soft scene binding."
+    },
+    {
+      "semanticId": "scene.payday",
+      "mappingRef": "vid_scene_payday",
+      "transport": [
+        "osc",
+        "midi"
+      ],
+      "notes": "Momentary OSC scene override; MIDI is an alternative fallback, not a second simultaneous route."
+    },
+    {
+      "semanticId": "scene.whips_chains_whistles_yoyos",
+      "mappingRef": "vid_scene_whips_chains_whistles_yoyos",
+      "transport": [
+        "osc",
+        "midi"
+      ],
+      "notes": "Momentary OSC scene override; MIDI is an alternative fallback, not a second simultaneous route."
+    },
+    {
+      "semanticId": "scene.yahoo_boys",
+      "mappingRef": "vid_scene_yahoo_boys",
+      "transport": [
+        "osc",
+        "midi"
+      ],
+      "notes": "Momentary OSC scene override; MIDI is an alternative fallback, not a second simultaneous route."
+    },
+    {
+      "semanticId": "event.select_clip_01",
+      "mappingRef": "heat_clip_01",
+      "transport": [
+        "osc",
+        "midi"
+      ],
+      "notes": "Persistent selection; OSC primary, MIDI fallback only. Empty OSC off leaves selection unchanged."
+    },
+    {
+      "semanticId": "event.select_clip_02",
+      "mappingRef": "heat_clip_02",
+      "transport": [
+        "osc",
+        "midi"
+      ],
+      "notes": "Persistent selection; OSC primary, MIDI fallback only. Empty OSC off leaves selection unchanged."
+    },
+    {
+      "semanticId": "event.select_clip_03",
+      "mappingRef": "heat_clip_03",
+      "transport": [
+        "osc",
+        "midi"
+      ],
+      "notes": "Persistent selection; OSC primary, MIDI fallback only. Empty OSC off leaves selection unchanged."
+    },
+    {
+      "semanticId": "event.select_clip_04",
+      "mappingRef": "heat_clip_04",
+      "transport": [
+        "osc",
+        "midi"
+      ],
+      "notes": "Persistent selection; OSC primary, MIDI fallback only. Empty OSC off leaves selection unchanged."
+    },
+    {
+      "semanticId": "event.select_clip_05",
+      "mappingRef": "heat_clip_05",
+      "transport": [
+        "osc",
+        "midi"
+      ],
+      "notes": "Persistent selection; OSC primary, MIDI fallback only. Empty OSC off leaves selection unchanged."
+    },
+    {
+      "semanticId": "event.select_clip_06",
+      "mappingRef": "heat_clip_06",
+      "transport": [
+        "osc",
+        "midi"
+      ],
+      "notes": "Persistent selection; OSC primary, MIDI fallback only. Empty OSC off leaves selection unchanged."
+    },
+    {
+      "semanticId": "event.select_clip_07",
+      "mappingRef": "heat_clip_07",
+      "transport": [
+        "osc",
+        "midi"
+      ],
+      "notes": "Persistent selection; OSC primary, MIDI fallback only. Empty OSC off leaves selection unchanged."
+    },
+    {
+      "semanticId": "event.select_clip_08",
+      "mappingRef": "heat_clip_08",
+      "transport": [
+        "osc",
+        "midi"
+      ],
+      "notes": "Persistent selection; OSC primary, MIDI fallback only. Empty OSC off leaves selection unchanged."
+    },
+    {
+      "semanticId": "scene.clean_camera",
+      "mappingRef": "vid_scene_clean_camera",
+      "transport": [
+        "midi",
+        "osc"
+      ],
+      "notes": "Shared clean-camera scene binding."
+    },
+    {
+      "semanticId": "state.blackout",
+      "mappingRef": "vid_state_blackout",
+      "transport": [
+        "midi",
+        "osc"
+      ],
+      "notes": "Global blackout binding that should remain reachable under failure."
+    }
+  ],
+  "mappings": {
+    "contractVersion": "1.0.0",
+    "groups": {
+      "heat.clip": {
+        "label": "H.E.A.T. Clips (Ch10)",
+        "exclusive": true
+      },
+      "video.scene": {
+        "label": "Video Scenes (Ch10)",
+        "exclusive": true
+      },
+      "nw_wrld.feed": {
+        "label": "nw_wrld Feed",
+        "exclusive": true
+      },
+      "nw_wrld.scene": {
+        "label": "nw_wrld Scenes",
+        "exclusive": true
+      },
+      "nw_wrld.mix": {
+        "label": "nw_wrld Mix",
+        "exclusive": true
+      }
+    },
+    "mappings": [
+      {
+        "id": "vid_scene_intro",
+        "label": "Intro",
+        "interaction": "toggle",
+        "toggle": true,
+        "group": "video.scene",
+        "midi": {
+          "type": "note",
+          "channel": 10,
+          "note": 60,
+          "onValue": 100,
+          "offValue": 0
+        },
+        "osc": {
+          "address": "/video/scene/intro",
+          "onArgs": [
+            1
+          ],
+          "offArgs": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "vid_scene_crash",
+        "label": "Crash",
+        "interaction": "toggle",
+        "toggle": true,
+        "group": "video.scene",
+        "midi": {
+          "type": "note",
+          "channel": 10,
+          "note": 61,
+          "onValue": 100,
+          "offValue": 0
+        },
+        "osc": {
+          "address": "/video/scene/crash",
+          "onArgs": [
+            1
+          ],
+          "offArgs": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "vid_scene_soft",
+        "label": "Soft",
+        "interaction": "toggle",
+        "toggle": true,
+        "group": "video.scene",
+        "midi": {
+          "type": "note",
+          "channel": 10,
+          "note": 62,
+          "onValue": 100,
+          "offValue": 0
+        },
+        "osc": {
+          "address": "/video/scene/soft",
+          "onArgs": [
+            1
+          ],
+          "offArgs": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "vid_scene_payday",
+        "label": "Payday",
+        "interaction": "momentary",
+        "toggle": false,
+        "midi": {
+          "type": "note",
+          "channel": 10,
+          "note": 65,
+          "onValue": 127,
+          "offValue": 0
+        },
+        "osc": {
+          "address": "/video/scene/payday",
+          "onArgs": [
+            1
+          ],
+          "offArgs": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "vid_scene_whips_chains_whistles_yoyos",
+        "label": "Whips Chains Whistles and Yoyos",
+        "interaction": "momentary",
+        "toggle": false,
+        "midi": {
+          "type": "note",
+          "channel": 10,
+          "note": 66,
+          "onValue": 127,
+          "offValue": 0
+        },
+        "osc": {
+          "address": "/video/scene/whips_chains_whistles_yoyos",
+          "onArgs": [
+            1
+          ],
+          "offArgs": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "vid_scene_yahoo_boys",
+        "label": "Yahoo Boys",
+        "interaction": "momentary",
+        "toggle": false,
+        "midi": {
+          "type": "note",
+          "channel": 10,
+          "note": 67,
+          "onValue": 127,
+          "offValue": 0
+        },
+        "osc": {
+          "address": "/video/scene/yahoo_boys",
+          "onArgs": [
+            1
+          ],
+          "offArgs": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "heat_clip_01",
+        "label": "Clip 01",
+        "interaction": "toggle",
+        "toggle": true,
+        "group": "heat.clip",
+        "description": "Persistent clip selection; off leaves the current selection unchanged. OSC is primary; MIDI is fallback only.",
+        "midi": {
+          "type": "note",
+          "channel": 10,
+          "note": 72,
+          "onValue": 127,
+          "offValue": 0
+        },
+        "osc": {
+          "address": "/msvp/clip/select",
+          "onArgs": [
+            "clip_01"
+          ],
+          "offArgs": [
+            ""
+          ]
+        }
+      },
+      {
+        "id": "heat_clip_02",
+        "label": "Clip 02",
+        "interaction": "toggle",
+        "toggle": true,
+        "group": "heat.clip",
+        "description": "Persistent clip selection; off leaves the current selection unchanged. OSC is primary; MIDI is fallback only.",
+        "midi": {
+          "type": "note",
+          "channel": 10,
+          "note": 73,
+          "onValue": 127,
+          "offValue": 0
+        },
+        "osc": {
+          "address": "/msvp/clip/select",
+          "onArgs": [
+            "clip_02"
+          ],
+          "offArgs": [
+            ""
+          ]
+        }
+      },
+      {
+        "id": "heat_clip_03",
+        "label": "Clip 03",
+        "interaction": "toggle",
+        "toggle": true,
+        "group": "heat.clip",
+        "description": "Persistent clip selection; off leaves the current selection unchanged. OSC is primary; MIDI is fallback only.",
+        "midi": {
+          "type": "note",
+          "channel": 10,
+          "note": 74,
+          "onValue": 127,
+          "offValue": 0
+        },
+        "osc": {
+          "address": "/msvp/clip/select",
+          "onArgs": [
+            "clip_03"
+          ],
+          "offArgs": [
+            ""
+          ]
+        }
+      },
+      {
+        "id": "heat_clip_04",
+        "label": "Clip 04",
+        "interaction": "toggle",
+        "toggle": true,
+        "group": "heat.clip",
+        "description": "Persistent clip selection; off leaves the current selection unchanged. OSC is primary; MIDI is fallback only.",
+        "midi": {
+          "type": "note",
+          "channel": 10,
+          "note": 75,
+          "onValue": 127,
+          "offValue": 0
+        },
+        "osc": {
+          "address": "/msvp/clip/select",
+          "onArgs": [
+            "clip_04"
+          ],
+          "offArgs": [
+            ""
+          ]
+        }
+      },
+      {
+        "id": "heat_clip_05",
+        "label": "Clip 05",
+        "interaction": "toggle",
+        "toggle": true,
+        "group": "heat.clip",
+        "description": "Persistent clip selection; off leaves the current selection unchanged. OSC is primary; MIDI is fallback only.",
+        "midi": {
+          "type": "note",
+          "channel": 10,
+          "note": 76,
+          "onValue": 127,
+          "offValue": 0
+        },
+        "osc": {
+          "address": "/msvp/clip/select",
+          "onArgs": [
+            "clip_05"
+          ],
+          "offArgs": [
+            ""
+          ]
+        }
+      },
+      {
+        "id": "heat_clip_06",
+        "label": "Clip 06",
+        "interaction": "toggle",
+        "toggle": true,
+        "group": "heat.clip",
+        "description": "Persistent clip selection; off leaves the current selection unchanged. OSC is primary; MIDI is fallback only.",
+        "midi": {
+          "type": "note",
+          "channel": 10,
+          "note": 77,
+          "onValue": 127,
+          "offValue": 0
+        },
+        "osc": {
+          "address": "/msvp/clip/select",
+          "onArgs": [
+            "clip_06"
+          ],
+          "offArgs": [
+            ""
+          ]
+        }
+      },
+      {
+        "id": "heat_clip_07",
+        "label": "Clip 07",
+        "interaction": "toggle",
+        "toggle": true,
+        "group": "heat.clip",
+        "description": "Persistent clip selection; off leaves the current selection unchanged. OSC is primary; MIDI is fallback only.",
+        "midi": {
+          "type": "note",
+          "channel": 10,
+          "note": 78,
+          "onValue": 127,
+          "offValue": 0
+        },
+        "osc": {
+          "address": "/msvp/clip/select",
+          "onArgs": [
+            "clip_07"
+          ],
+          "offArgs": [
+            ""
+          ]
+        }
+      },
+      {
+        "id": "heat_clip_08",
+        "label": "Clip 08",
+        "interaction": "toggle",
+        "toggle": true,
+        "group": "heat.clip",
+        "description": "Persistent clip selection; off leaves the current selection unchanged. OSC is primary; MIDI is fallback only.",
+        "midi": {
+          "type": "note",
+          "channel": 10,
+          "note": 79,
+          "onValue": 127,
+          "offValue": 0
+        },
+        "osc": {
+          "address": "/msvp/clip/select",
+          "onArgs": [
+            "clip_08"
+          ],
+          "offArgs": [
+            ""
+          ]
+        }
+      },
+      {
+        "id": "vid_scene_clean_camera",
+        "label": "Clean Camera",
+        "interaction": "toggle",
+        "toggle": true,
+        "group": "video.scene",
+        "midi": {
+          "type": "note",
+          "channel": 10,
+          "note": 64,
+          "onValue": 100,
+          "offValue": 0
+        },
+        "osc": {
+          "address": "/video/scene/clean_camera",
+          "onArgs": [
+            1
+          ],
+          "offArgs": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "vid_state_blackout",
+        "label": "Blackout",
+        "interaction": "toggle",
+        "toggle": true,
+        "midi": {
+          "type": "note",
+          "channel": 10,
+          "note": 63,
+          "onValue": 100,
+          "offValue": 0
+        },
+        "osc": {
+          "address": "/rig/state/blackout",
+          "onArgs": [
+            1
+          ],
+          "offArgs": [
+            0
+          ]
+        },
+        "description": "Shared blackout state. Bridge and endpoints should treat this as the fastest safe visual kill."
+      },
+      {
+        "id": "nw_feed_enable",
+        "label": "nw_wrld On",
+        "interaction": "toggle",
+        "toggle": true,
+        "group": "nw_wrld.feed",
+        "osc": {
+          "address": "/nw_wrld/feed/enable",
+          "onArgs": [
+            1
+          ],
+          "offArgs": [
+            0
+          ]
+        },
+        "description": "Bridge this to SC Video Mixer input enable for the nw_wrld feed."
+      },
+      {
+        "id": "nw_feed_blackout",
+        "label": "Blackout",
+        "interaction": "toggle",
+        "toggle": true,
+        "group": "nw_wrld.feed",
+        "osc": {
+          "address": "/nw_wrld/feed/blackout",
+          "onArgs": [
+            1
+          ],
+          "offArgs": [
+            0
+          ]
+        },
+        "description": "Hard kill for the nw_wrld feed or mixer layer."
+      },
+      {
+        "id": "nw_scene_intro",
+        "label": "Scene: Intro",
+        "interaction": "toggle",
+        "toggle": true,
+        "group": "nw_wrld.scene",
+        "osc": {
+          "address": "/nw_wrld/scene/intro",
+          "onArgs": [
+            1
+          ],
+          "offArgs": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "nw_scene_crash",
+        "label": "Scene: Crash",
+        "interaction": "toggle",
+        "toggle": true,
+        "group": "nw_wrld.scene",
+        "osc": {
+          "address": "/nw_wrld/scene/crash",
+          "onArgs": [
+            1
+          ],
+          "offArgs": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "nw_scene_soft",
+        "label": "Scene: Soft",
+        "interaction": "toggle",
+        "toggle": true,
+        "group": "nw_wrld.scene",
+        "osc": {
+          "address": "/nw_wrld/scene/soft",
+          "onArgs": [
+            1
+          ],
+          "offArgs": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "nw_mix_clean",
+        "label": "Mix: Clean",
+        "interaction": "toggle",
+        "toggle": true,
+        "group": "nw_wrld.mix",
+        "osc": {
+          "address": "/nw_wrld/mix/clean",
+          "onArgs": [
+            1
+          ],
+          "offArgs": [
+            0
+          ]
+        },
+        "description": "Intended to bias toward unprocessed nw_wrld feed in the mixer."
+      },
+      {
+        "id": "nw_mix_processed",
+        "label": "Mix: Processed",
+        "interaction": "toggle",
+        "toggle": true,
+        "group": "nw_wrld.mix",
+        "osc": {
+          "address": "/nw_wrld/mix/processed",
+          "onArgs": [
+            1
+          ],
+          "offArgs": [
+            0
+          ]
+        },
+        "description": "Intended to bias toward processed/feedback chain."
+      },
+      {
+        "id": "nw_key_enable",
+        "label": "Key On",
+        "interaction": "toggle",
+        "toggle": true,
+        "osc": {
+          "address": "/nw_wrld/key/enable",
+          "onArgs": [
+            1
+          ],
+          "offArgs": [
+            0
+          ]
+        },
+        "description": "Key on/off in SC Video Mixer if used."
+      },
+      {
+        "id": "nw_fx_feedback",
+        "label": "FX: Feedback",
+        "interaction": "toggle",
+        "toggle": true,
+        "osc": {
+          "address": "/nw_wrld/fx/feedback",
+          "onArgs": [
+            1
+          ],
+          "offArgs": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "nw_overlay_text",
+        "label": "Overlay: Text",
+        "interaction": "toggle",
+        "toggle": true,
+        "osc": {
+          "address": "/nw_wrld/overlay/text",
+          "onArgs": [
+            1
+          ],
+          "offArgs": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "nw_overlay_grid",
+        "label": "Overlay: Grid",
+        "interaction": "toggle",
+        "toggle": true,
+        "osc": {
+          "address": "/nw_wrld/overlay/grid",
+          "onArgs": [
+            1
+          ],
+          "offArgs": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "nw_overlay_mask",
+        "label": "Overlay: Mask",
+        "interaction": "toggle",
+        "toggle": true,
+        "osc": {
+          "address": "/nw_wrld/overlay/mask",
+          "onArgs": [
+            1
+          ],
+          "offArgs": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "nw_track_1",
+        "label": "Track 1",
+        "interaction": "toggle",
+        "toggle": true,
+        "midi": {
+          "type": "note",
+          "channel": 1,
+          "note": 12,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_track_2",
+        "label": "Track 2",
+        "interaction": "toggle",
+        "toggle": true,
+        "midi": {
+          "type": "note",
+          "channel": 1,
+          "note": 13,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_track_3",
+        "label": "Track 3",
+        "interaction": "toggle",
+        "toggle": true,
+        "midi": {
+          "type": "note",
+          "channel": 1,
+          "note": 14,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_track_4",
+        "label": "Track 4",
+        "interaction": "toggle",
+        "toggle": true,
+        "midi": {
+          "type": "note",
+          "channel": 1,
+          "note": 15,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_track_5",
+        "label": "Track 5",
+        "interaction": "toggle",
+        "toggle": true,
+        "midi": {
+          "type": "note",
+          "channel": 1,
+          "note": 16,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_track_6",
+        "label": "Track 6",
+        "interaction": "toggle",
+        "toggle": true,
+        "midi": {
+          "type": "note",
+          "channel": 1,
+          "note": 17,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_track_7",
+        "label": "Track 7",
+        "interaction": "toggle",
+        "toggle": true,
+        "midi": {
+          "type": "note",
+          "channel": 1,
+          "note": 18,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_track_8",
+        "label": "Track 8",
+        "interaction": "toggle",
+        "toggle": true,
+        "midi": {
+          "type": "note",
+          "channel": 1,
+          "note": 19,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_ch_1",
+        "label": "Ch 1",
+        "interaction": "momentary",
+        "toggle": false,
+        "midi": {
+          "type": "note",
+          "channel": 2,
+          "note": 112,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_ch_2",
+        "label": "Ch 2",
+        "interaction": "momentary",
+        "toggle": false,
+        "midi": {
+          "type": "note",
+          "channel": 2,
+          "note": 113,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_ch_3",
+        "label": "Ch 3",
+        "interaction": "momentary",
+        "toggle": false,
+        "midi": {
+          "type": "note",
+          "channel": 2,
+          "note": 114,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_ch_4",
+        "label": "Ch 4",
+        "interaction": "momentary",
+        "toggle": false,
+        "midi": {
+          "type": "note",
+          "channel": 2,
+          "note": 115,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_ch_5",
+        "label": "Ch 5",
+        "interaction": "momentary",
+        "toggle": false,
+        "midi": {
+          "type": "note",
+          "channel": 2,
+          "note": 116,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_ch_6",
+        "label": "Ch 6",
+        "interaction": "momentary",
+        "toggle": false,
+        "midi": {
+          "type": "note",
+          "channel": 2,
+          "note": 117,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_ch_7",
+        "label": "Ch 7",
+        "interaction": "momentary",
+        "toggle": false,
+        "midi": {
+          "type": "note",
+          "channel": 2,
+          "note": 118,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_ch_8",
+        "label": "Ch 8",
+        "interaction": "momentary",
+        "toggle": false,
+        "midi": {
+          "type": "note",
+          "channel": 2,
+          "note": 119,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_ch_9",
+        "label": "Ch 9",
+        "interaction": "momentary",
+        "toggle": false,
+        "midi": {
+          "type": "note",
+          "channel": 2,
+          "note": 120,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_ch_10",
+        "label": "Ch 10",
+        "interaction": "momentary",
+        "toggle": false,
+        "midi": {
+          "type": "note",
+          "channel": 2,
+          "note": 121,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_ch_11",
+        "label": "Ch 11",
+        "interaction": "momentary",
+        "toggle": false,
+        "midi": {
+          "type": "note",
+          "channel": 2,
+          "note": 122,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_ch_12",
+        "label": "Ch 12",
+        "interaction": "momentary",
+        "toggle": false,
+        "midi": {
+          "type": "note",
+          "channel": 2,
+          "note": 123,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_ch_13",
+        "label": "Ch 13",
+        "interaction": "momentary",
+        "toggle": false,
+        "midi": {
+          "type": "note",
+          "channel": 2,
+          "note": 124,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_ch_14",
+        "label": "Ch 14",
+        "interaction": "momentary",
+        "toggle": false,
+        "midi": {
+          "type": "note",
+          "channel": 2,
+          "note": 125,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_ch_15",
+        "label": "Ch 15",
+        "interaction": "momentary",
+        "toggle": false,
+        "midi": {
+          "type": "note",
+          "channel": 2,
+          "note": 126,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_ch_16",
+        "label": "Ch 16",
+        "interaction": "momentary",
+        "toggle": false,
+        "midi": {
+          "type": "note",
+          "channel": 2,
+          "note": 127,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_track_9",
+        "label": "Track 9",
+        "interaction": "toggle",
+        "toggle": true,
+        "midi": {
+          "type": "note",
+          "channel": 1,
+          "note": 20,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "nw_track_10",
+        "label": "Track 10",
+        "interaction": "toggle",
+        "toggle": true,
+        "midi": {
+          "type": "note",
+          "channel": 1,
+          "note": 21,
+          "onValue": 100,
+          "offValue": 0
+        }
+      },
+      {
+        "id": "pattern_a",
+        "label": "Pattern A",
+        "interaction": "toggle",
+        "toggle": true,
+        "midi": {
+          "type": "note",
+          "channel": 1,
+          "note": 40,
+          "onValue": 100,
+          "offValue": 0
+        }
+      }
+    ]
+  },
   "controller_bindings": [
     {
       "controller_name": "Edirol PCM-30",
@@ -655,6 +1744,12 @@
         "status": "pass",
         "message": "OK: contract 1.0.0 validated with 7 repo entries.",
         "target": "interop/rig.contract.json"
+      },
+      {
+        "name": "mappings",
+        "status": "pass",
+        "message": "OK: 55 mapping(s) validated.",
+        "target": "mappings.json"
       },
       {
         "name": "profile",
