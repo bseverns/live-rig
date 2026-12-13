@@ -456,6 +456,12 @@
       "mappingRef": "vid_state_blackout",
       "transport": ["midi", "osc"],
       "notes": "Global blackout binding that should remain reachable under failure."
+    },
+    {
+      "semanticId": "state.blackout",
+      "mappingRef": "heat_blackout_momentary",
+      "transport": ["midi"],
+      "notes": "Optional MSVP-only momentary-button route; enable explicitly. Nonzero note-on toggles, release is ignored. Not simultaneous with explicit blackout."
     }
   ],
   "healthContract": {

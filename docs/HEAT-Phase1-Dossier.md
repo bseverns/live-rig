@@ -23,7 +23,7 @@ Re-run the gates and record the physical checks on the rehearsal system.
   38 pads, including six effect gestures; see the
   [profile tests](../../live-rig-control/server/heat-profile.test.js).
 - **iOS limitation:** H.E.A.T. scene, clip, blackout and effect controls are disabled in the iOS app pending transport-failure and destination-isolation fixes. Do not rely on its Safe Blackout for H.E.A.T.; use an independent, physically verified safety control. Full Swift package tests remain blocked by the local SwiftUIMacros issue.
-- **MIDI blackout:** channel 10 note 63 uses note-on to assert and note-off (including zero-velocity note-on) to release. A momentary controller that sends note-off on button release will therefore not latch blackout; verify the actual controller template before use.
+- **MIDI blackout:** channel 10 note 63 uses note-on to assert and note-off (including zero-velocity note-on) to release. A momentary controller that sends note-off on button release will therefore not latch blackout. MSVP separately supports an opt-in channel 10 note 70 route: each nonzero note-on toggles blackout; note-off and zero-velocity note-on are ignored. Enable it explicitly at the endpoint, do not send both routes for one gesture, and physically verify the controller and output before use.
 - **Feedback:** the in-progress [bridge](../../live-rig-control/server/osc-bridge.js)
   forwards allowlisted MSVP state to authorized WebSocket clients, and the web
   UI displays fields as unknown until received and stale after five seconds per

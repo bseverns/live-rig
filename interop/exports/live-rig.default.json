@@ -10,7 +10,7 @@
     ],
     "contract_path": "interop/rig.contract.json",
     "generated_by": "tools/export-rig-profile.js",
-    "build_fingerprint": "sha256:7de95e631a65250be3613cb49b88af66546266b0a86c739e4689db3f7a5cfc84"
+    "build_fingerprint": "sha256:5543ad6be900c87aaf46592e028958388474f19ac030c4e138fe2d8711b912d1"
   },
   "profile": {
     "profile_id": "profile.minimal",
@@ -483,6 +483,14 @@
         "osc"
       ],
       "notes": "Global blackout binding that should remain reachable under failure."
+    },
+    {
+      "semanticId": "state.blackout",
+      "mappingRef": "heat_blackout_momentary",
+      "transport": [
+        "midi"
+      ],
+      "notes": "Optional MSVP-only momentary-button route; enable explicitly. Nonzero note-on toggles, release is ignored. Not simultaneous with explicit blackout."
     }
   ],
   "mappings": {
@@ -882,6 +890,21 @@
           ]
         },
         "description": "Shared blackout state. Bridge and endpoints should treat this as the fastest safe visual kill."
+      },
+      {
+        "id": "heat_blackout_momentary",
+        "label": "H.E.A.T. Blackout (momentary button)",
+        "enabled": false,
+        "interaction": "momentary",
+        "toggle": false,
+        "midi": {
+          "type": "note",
+          "channel": 10,
+          "note": 70,
+          "onValue": 127,
+          "offValue": 0
+        },
+        "description": "Optional MSVP route: when explicitly enabled at the endpoint, each nonzero note-on toggles blackout; note-off and zero-velocity note-on are ignored. Do not send this route simultaneously with the explicit blackout route."
       },
       {
         "id": "nw_feed_enable",
@@ -1748,7 +1771,7 @@
       {
         "name": "mappings",
         "status": "pass",
-        "message": "OK: 55 mapping(s) validated.",
+        "message": "OK: 56 mapping(s) validated.",
         "target": "mappings.json"
       },
       {

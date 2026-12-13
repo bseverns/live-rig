@@ -33,6 +33,9 @@ jobs:
       - name: Validate rig contract
         run: npm run validate:rig-contract
 
+      - name: Test HEAT bindings
+        run: node --test tools/heat-bindings.test.js
+
       - name: Export rig profile
         run: npm run export:rig-profile
 
