@@ -1,3 +1,15 @@
 .DS_Store
 notes/.DS_Store
 logs/
+
+# Dependencies/vendor
+node_modules/
+vendor/
+
+# Large reference binaries (>=5 MB)
+/notes/manuals/FieldKitFX-master.zip
+/notes/manuals/electribe.pdf
+/notes/manuals/drumkid-master/case/v4/archive/drumkid_case_top.gcode
+/notes/manuals/sq64_full.pdf
+/notes/manuals/drumkid-master/pcb/picodktest/RP-Pico Libraries/Pico.wrl
+/notes/manuals/drumkid-master/pcb/picoadaptor/RP-Pico Libraries/Pico.wrl
