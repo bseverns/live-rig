@@ -34,8 +34,8 @@ function validateProfile(profile, resolvedPath) {
     errors.push("Profile payload is not an object.");
   }
 
-  if (profile.export_version !== "1.0.0") {
-    errors.push("export_version must be 1.0.0.");
+  if (!["1.0.0", "1.1.0"].includes(profile.export_version)) {
+    errors.push("export_version must be 1.0.0 or 1.1.0.");
   }
 
   if (!profile.validation_summary || profile.validation_summary.status !== "pass") {
